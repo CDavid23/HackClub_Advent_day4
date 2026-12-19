@@ -26,6 +26,18 @@ const app = new App({
             await say(`:wave: <@${message.user}>`);
         }
     })
+    app.message(':ok_hand:', async ({ message, say }) => {
+
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say(`Fairs :ok_hand:`);
+        }
+    })
+
 
     await app.start(process.env.PORT || 3000);
     app.logger.info('Your  :) Slack bot is running :)');
